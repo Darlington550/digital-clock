@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Digital Clock</title>
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center
+;
+background: #000; /* dark background */
+font-family: Arial, Helvetica, sans-serif;
+}
+/* glowing box */
+.clock {
+padding: 30px 50px;
+border-radius: 12px;
+background: rgba(255, 255, 255, 0.05);
+box-shadow:
+ 0 0 20p  #00ffff,
+ 0 0 40px #00ffff,
+ 0 0 60px #00ffff;
+text-align: center;
+}
+.time {
+font-size: 3rem;
+color: #00ffff;
+text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+margin: 0;
+}
+.date {
+margin-top: 8px;
+font-size: 1.2rem;
+color: #ffffffcc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+
+<p id="time" class="time">00:00:00</p>
+
+<p id="date" class="date">Loading...</p>
+
+</div>
+
+<script>
+
+function pad(n) {
+
+return n.toString().padStart(2, '0');
+
+}
+
+function updateClock() {
+
+const now = new Date();
+
+let hours = pad(now.getHours());
+
+let minutes = pad(now.getMinutes());
+
+let seconds = pad(now.getSeconds());
+
+document.getElementById("time").textContent =
+
+hours + ":" + minutes + ":" + seconds;
+
+const options = { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' };
+
+document.getElementById("date").textContent =
+
+now.toLocaleDateString(undefined, options);
+
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+
+</script>
+
+</body>
+
+</html>
+</body>
+</html>
